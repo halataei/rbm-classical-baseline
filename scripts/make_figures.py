@@ -103,9 +103,9 @@ def fig_accuracy():
     for ax, (title, C, band, dwave, bestc, emax, vsteps) in zip(axes, panels):
         ax.axhspan(*band, color=REF, alpha=0.22, linewidth=0)
         if "NSL" in title:
-            ax.text(1.05, band[1] + 0.004, "Ref. 1, classical RBM ($k$ = 1–1000)", fontsize=6.8, color=INK2, va="bottom")
+            ax.text(1.05, band[0] - 0.004, "Ref. 1, Table 1 (read-out $k$ = 1–1000)", fontsize=6.8, color=INK2, va="top")
         else:
-            ax.text(emax * 0.98, band[1] - 0.004, "Ref. 1, classical RBM ($k$ = 1–1000)", fontsize=6.8, color=INK2,
+            ax.text(emax * 0.98, band[1] - 0.004, "Ref. 1, Table 1 (read-out $k$ = 1–1000)", fontsize=6.8, color=INK2,
                     va="top", ha="right")
         ax.axhline(dwave, color=INK2, linewidth=1.0, linestyle=(0, (4, 2)))
         ax.text(emax * 0.98, dwave + 0.004, "Ref. 1, D-Wave", fontsize=6.8, color=INK2, va="bottom", ha="right")
@@ -125,7 +125,7 @@ def fig_accuracy():
     axes[0].set_ylabel("Test accuracy")
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.02),
-               title="This work (RBM as specified in ref. 1)", title_fontsize=7)
+               title="This work (RBM of ref. 1, rebuilt)", title_fontsize=7)
     save(fig, "figS1_accuracy")
 
 # ------------------------------------------------------------------ Fig. S1: individual seeds
@@ -167,7 +167,9 @@ def fig_budget():
         ax.barh(y, vals, height=0.6, color=[c for *_, c in items])
         ax.set_xscale("log"); ax.set_xlim(1, 3e5)
         for yi, v in zip(y, vals):
-            lab = f"{v:.0f} days" if v < 365 else f"{v / 365:.1f} years"
+            yrs = v / 365.25   # years of 365.25 days, as in the text
+            lab = (f"{v:.0f} days" if v < 365 else f"{yrs:.1f} years" if yrs < 2
+                   else f"{yrs:.2f} years" if yrs < 10 else f"{yrs:.0f} years")
             ax.text(v * 1.25, yi, lab, va="center", fontsize=8.5, color=INK)
         for d, lab in [(1, "1 day"), (30, "1 month"), (365, "1 year"), (3650, "10 years"), (36500, "100 years")]:
             ax.axvline(d, color=GRID, linewidth=0.8, zorder=0)
