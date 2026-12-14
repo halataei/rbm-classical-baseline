@@ -3,7 +3,7 @@
 Code and results for the Matters Arising
 
 > S. M. H. Halataei, N. Samadi, M. Ramezani, A. Bahrampour and A. Bahrampour,
-> *A standard classical baseline and the cost of training challenge a reported quantum annealing speed-up*,
+> *A standard classical baseline and the cost of training challenge a speed-up reported for a D-Wave quantum annealer*,
 > arising from L. Moro & E. Prati, *Commun. Phys.* **6**, 269 (2023), https://doi.org/10.1038/s42005-023-01390-y
 
 Every number in the article and its Supplementary Information is produced by the scripts below.
